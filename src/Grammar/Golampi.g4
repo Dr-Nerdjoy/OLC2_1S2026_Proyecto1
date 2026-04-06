@@ -57,7 +57,7 @@ expr : expr '[' expr ']'                      # ArrayAccess
      | expr op=('=='|'!=') expr               # Equality     // Nivel 5: Igualdad
      | expr op='&&' expr                      # And          // Nivel 6: Lógica AND
      | expr op='||' expr                      # Or           // Nivel 7: Lógica OR
-
+     | expr '**' expr                        # Power        // Nivel 8: Potenciación
      | INT                                    # Int          // Valores primitivos
      | FLOAT                                  # Float
      | STRING                                 # String

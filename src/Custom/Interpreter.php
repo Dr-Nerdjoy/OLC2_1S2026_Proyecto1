@@ -2,6 +2,8 @@
 
 namespace App\Custom;
 require_once __DIR__ . '/FlowTypes.php';
+
+use App\Generated\Context;
 use App\Generated\GolampiBaseVisitor;
 
 use App\Generated\GolampiParser;
@@ -387,6 +389,13 @@ class Interpreter extends GolampiBaseVisitor {
 
         $this->environment = $entornoAnterior;
         return null;
+    }
+
+    function visitPower($context)
+    {
+      $base = $this->visit($context->expr(0));
+      $exponente = $this->visit($context->expr(1));
+      return pow($base, $exponente);
     }
 
     public function visitBloqueStmt($ctx) {
